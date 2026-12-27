@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+</head>
+<body style="margin: 0; min-height: 100vh; padding: 24px; display: flex; align-items: center; justify-content: center; background: #f3f4f6; font-family: system-ui, -apple-system, Arial, sans-serif;">
+
+<div style="width: 100%; max-width: 420px; background: #ffffff; padding: 28px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 22px; color: #111827;">Калькулятор</h2>
+        <a th:href="@{/}" style="font-size: 14px; font-weight: 600; color: #2563eb; text-decoration: none;">← На главную</a>
+    </div>
+
+    <form th:action="@{/calculator}" method="post" style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="a" style="font-size: 14px; font-weight: 600; color: #374151;">Число A</label>
+            <input type="number" step="any" id="a" name="a" th:value="${a}" required
+                   style="height: 42px; padding: 0 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px;">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="op" style="font-size: 14px; font-weight: 600; color: #374151;">Операция</label>
+            <select id="op" name="op"
+                    style="height: 42px; padding: 0 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px; background: #ffffff;">
+                <option value="add" th:selected="${op == 'add'}">+</option>
+                <option value="sub" th:selected="${op == 'sub'}">−</option>
+                <option value="mul" th:selected="${op == 'mul'}">×</option>
+                <option value="div" th:selected="${op == 'div'}">÷</option>
+            </select>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="b" style="font-size: 14px; font-weight: 600; color: #374151;">Число B</label>
+            <input type="number" step="any" id="b" name="b" th:value="${b}" required
+                   style="height: 42px; padding: 0 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 15px;">
+        </div>
+
+        <button type="submit"
+                style="height: 44px; border: none; border-radius: 10px; background: #2563eb; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer;">
+            Посчитать
+        </button>
+    </form>
+
+    <div th:if="${error}"
+         style="padding: 10px 12px; border-radius: 10px; background: #fee2e2; color: #991b1b; font-size: 14px; font-weight: 500;">
+        <span th:text="${error}"></span>
+    </div>
+
+    <div th:if="${result != null}"
+         style="padding: 12px 14px; border-radius: 10px; background: #dcfce7; color: #166534; font-size: 16px; font-weight: 600;">
+        Результат: <span th:text="${result}"></span>
+    </div>
+</div>
+
+</body>
+</html>

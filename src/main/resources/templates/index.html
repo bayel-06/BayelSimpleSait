@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<form th:action="@{/save}" th:object="${user}" method="post">
+    <h2>Регистрация</h2>
+
+    <div class="field">
+        <label for="username">Имя</label>
+        <input type="text" id="username" th:field="*{username}" placeholder="Например, bayel">
+        <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+    </div>
+
+    <div class="field">
+        <label for="surname">Фамилие</label>
+        <input type="text" id="surname" th:field="*{surname}" placeholder="Например, Bayserkeev">
+        <div class="error" th:if="${#fields.hasErrors('surname')}" th:errors="*{surname}"></div>
+    </div>
+
+    <div class="field">
+        <label for="password">Пароль</label>
+        <div class="password-box">
+            <input type="password" id="password" th:field="*{password}" placeholder="Минимум 8 символов">
+            <button type="button" id="togglePassword" aria-label="Показать пароль">👁</button>
+        </div>
+        <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+    </div>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<script th:src="@{../js/password-toggle.js}"></script>
+</body>
+</html>
